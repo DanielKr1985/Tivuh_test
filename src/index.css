@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    direction: rtl;
+    background-color: #0d0d0d;
+    color: #f5f0e8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Assistant', system-ui, sans-serif;
+    background-color: #0d0d0d;
+    color: #f5f0e8;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Secular One', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c9a96e;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgba(201, 169, 110, 0.35);
+    color: #f5f0e8;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0d0d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 5px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c9a96e;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold-gradient text-ink shadow-gold hover:shadow-gold-hover hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply btn border border-ink-border text-cream hover:border-gold hover:text-gold;
+  }
+
+  .btn-ghost {
+    @apply btn text-cream-muted hover:text-cream;
+  }
+
+  .field-label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-cream-muted mb-2;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl bg-ink-surface border border-ink-border px-4 py-3 text-cream placeholder:text-cream-dim focus:border-gold focus:outline-none transition-colors;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+
+  .card-surface {
+    @apply bg-ink-surface border border-ink-border rounded-2xl;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #161616 0%,
+      #1f1f1f 50%,
+      #161616 100%
+    );
+    background-size: 1000px 100%;
+    @apply animate-shimmer rounded-xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+}
