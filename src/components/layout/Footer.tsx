@@ -61,7 +61,20 @@ export function Footer() {
       <div className="border-t border-ink-border">
         <div className="container-px mx-auto max-w-7xl py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-cream-dim">
           <span>© {year} {profile?.name ?? 'תיווך יוקרה'}. כל הזכויות שמורות.</span>
-          <span>נבנה בקפידה</span>
+          <a
+            href="https://pixeldigital.co.il"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 text-cream-dim hover:text-cream transition-colors"
+            aria-label="נבנה ע״י Pixel Digital"
+          >
+            <span>נבנה ע״י</span>
+            <img
+              src="./pixel-logo.jpg"
+              alt="Pixel Digital"
+              className="h-6 w-auto rounded opacity-80 group-hover:opacity-100 transition-opacity"
+            />
+          </a>
         </div>
       </div>
     </footer>

@@ -61,11 +61,28 @@ insert into agent_profile (id, name)
 values (1, 'שם הסוכן')
 on conflict (id) do nothing;
 
+-- Contact messages from the public contact form
+create table if not exists contact_messages (
+  id uuid default gen_random_uuid() primary key,
+  name text not null,
+  phone text,
+  email text,
+  message text not null,
+  is_read boolean default false,
+  created_at timestamptz default now()
+);
+
+create index if not exists contact_messages_created_at_idx
+  on contact_messages (created_at desc);
+create index if not exists contact_messages_is_read_idx
+  on contact_messages (is_read);
+
 -- =====================================================================
 -- Row Level Security
 -- =====================================================================
 alter table properties enable row level security;
 alter table agent_profile enable row level security;
+alter table contact_messages enable row level security;
 
 -- Public read
 drop policy if exists "Public read properties" on properties;
@@ -92,6 +109,27 @@ create policy "Admin delete properties" on properties
 drop policy if exists "Admin update agent" on agent_profile;
 create policy "Admin update agent" on agent_profile
   for update to authenticated using (true) with check (true);
+
+drop policy if exists "Admin insert agent" on agent_profile;
+create policy "Admin insert agent" on agent_profile
+  for insert to authenticated with check (true);
+
+-- Contact messages: anyone can submit, only admin can read/update/delete
+drop policy if exists "Public insert messages" on contact_messages;
+create policy "Public insert messages" on contact_messages
+  for insert with check (true);
+
+drop policy if exists "Admin read messages" on contact_messages;
+create policy "Admin read messages" on contact_messages
+  for select to authenticated using (true);
+
+drop policy if exists "Admin update messages" on contact_messages;
+create policy "Admin update messages" on contact_messages
+  for update to authenticated using (true) with check (true);
+
+drop policy if exists "Admin delete messages" on contact_messages;
+create policy "Admin delete messages" on contact_messages
+  for delete to authenticated using (true);
 
 -- =====================================================================
 -- Realtime

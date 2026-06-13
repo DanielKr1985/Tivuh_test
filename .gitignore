@@ -3,6 +3,9 @@ dist
 dist-ssr
 *.local
 *.tsbuildinfo
+
+# Editor / preview tooling
+.claude/
 .env
 .env.local
 .env.*.local

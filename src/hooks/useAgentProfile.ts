@@ -22,7 +22,7 @@ export function useAgentProfile() {
   useEffect(() => {
     fetchProfile();
     const channel = supabase
-      .channel('agent-profile-changes')
+      .channel(`agent-profile-${crypto.randomUUID()}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'agent_profile' },

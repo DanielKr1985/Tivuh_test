@@ -53,7 +53,7 @@ export function useProperties(options: UsePropertiesOptions = {}) {
   useEffect(() => {
     if (!realtime) return;
     const channel = supabase
-      .channel('properties-changes')
+      .channel(`properties-${crypto.randomUUID()}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'properties' },

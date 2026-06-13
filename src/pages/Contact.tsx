@@ -2,6 +2,7 @@ import { Phone, Mail, MessageCircle, Award, Briefcase, MapPin } from 'lucide-rea
 import { useAgentProfile } from '@/hooks/useAgentProfile';
 import { whatsappLink, formatNumber } from '@/lib/utils';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { ContactForm } from '@/components/contact/ContactForm';
 
 export function ContactPage() {
   const { profile, loading } = useAgentProfile();
@@ -23,7 +24,7 @@ export function ContactPage() {
       )}
 
       {!loading && profile && (
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] mb-10">
           <aside className="card-surface p-6">
             <div className="aspect-square overflow-hidden rounded-2xl border border-ink-border bg-ink-elevated mb-5">
               {profile.photo_url ? (
@@ -111,6 +112,10 @@ export function ContactPage() {
           </div>
         </div>
       )}
+
+      <div className="mt-4">
+        <ContactForm />
+      </div>
     </div>
   );
 }
